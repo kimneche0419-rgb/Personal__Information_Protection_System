@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+venv/
+.vscode/
+mock_risk_files/
+test_out.txt
