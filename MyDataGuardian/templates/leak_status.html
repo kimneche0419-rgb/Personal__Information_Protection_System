@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기업 보안 현황 | 내 정보 지킴이</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="settings-trigger" onclick="openSettings()" title="설정">
+        <i class="fas fa-cog"></i>
+    </div>
+
+    <div class="container">
+        <nav style="margin-bottom: 2rem;">
+            <a href="/" class="btn-secondary"><i class="fas fa-home"></i> 대시보드로 돌아가기</a>
+        </nav>
+
+        <header style="margin-bottom: 2rem;">
+            <h1><i class="fas fa-building-circle-check icon-green"
+                    style="background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                기업 보안 현황</h1>
+            <p class="subtitle">국내외 200대 기업의 보안 등급과 유출 이력을 확인하세요.</p>
+        </header>
+
+        <section id="scoreboard">
+            <div class="search-box" style="margin-bottom: 2rem; display: flex; gap: 1rem;">
+                <input type="text" id="companySearch" placeholder="기업명 검색 (예: naver, google...)"
+                    style="flex: 1; padding: 1rem; background: rgba(0,0,0,0.2); border: 1px solid var(--card-border); color: #fff; border-radius: 8px; font-size: 1.1rem;">
+                <button class="btn-primary" onclick="filterScores()" style="padding: 0 2rem;"><i
+                        class="fas fa-search"></i></button>
+            </div>
+
+            <div class="scoreboard-grid" id="scoreGrid">
+                <div class="card"
+                    style="display: flex; justify-content: center; align-items: center; min-height: 200px;">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reuse Settings Modal -->
+        <div id="settingsModal" class="modal-overlay">
+            <!-- Modal content identical to index -->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>플랫폼 설정</h3><button class="close-modal" onclick="closeSettings()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="settings-group"><label>AI 피드백 길이</label><select id="settingAiLength"
+                            class="settings-select">
+                            <option value="short">간결</option>
+                            <option value="medium" selected>중간</option>
+                            <option value="long">상세</option>
+                        </select></div>
+                    <div class="settings-group"><label>AI 응답 스타일</label><select id="settingAiStyle"
+                            class="settings-select">
+                            <option value="professional" selected>전문</option>
+                            <option value="friendly">친절</option>
+                            <option value="warning">경고</option>
+                        </select></div>
+                </div>
+                <div class="modal-footer"><button class="btn-primary" onclick="saveSettings()"
+                        style="width: 100%;">저장</button></div>
+            </div>
+        </div>
+
+        <footer style="text-align: center; margin-top: 4rem; color: var(--text-muted); padding-bottom: 2rem;">
+            <p>수택초 장요셉</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

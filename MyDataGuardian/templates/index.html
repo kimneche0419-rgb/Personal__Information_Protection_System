@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내 정보 지킴이 (My Data Guardian) | 플랫폼 대시보드</title>
+    <meta name="description" content="개인정보 보호 통합 플랫폼 - 대시보드">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="settings-trigger" onclick="openSettings()" title="설정">
+        <i class="fas fa-cog"></i>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-shield-alt"></i> 내 정보 지킴이</h1>
+            <p class="subtitle">My Data Guardian: 당신의 디지털 자산을 안전하게 보호하세요</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <a href="/url-scanner" class="card dashboard-card">
+                <i class="fas fa-link icon-blue"></i>
+                <h3>URL/이메일 검사기</h3>
+                <p>의심스러운 링크나 이메일을 AI가 정밀 분석하여 피싱 여부를 판별합니다.</p>
+            </a>
+
+            <a href="/leak-status" class="card dashboard-card">
+                <i class="fas fa-building-circle-check icon-green"></i>
+                <h3>기업 보안 현황</h3>
+                <p>200대 기업의 개인정보 보호 점수와 과거 유출 이력을 확인하세요.</p>
+            </a>
+
+            <a href="/file-scanner" class="card dashboard-card">
+                <i class="fas fa-folder-closed icon-red"></i>
+                <h3>파일 보안 스캐너</h3>
+                <p>내 컴퓨터의 민감한 파일에 개인정보가 포함되어 있는지 확인하고 안전하게 삭제합니다.</p>
+            </a>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settingsModal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-sliders-h"></i> 플랫폼 설정</h3>
+                    <button class="close-modal" onclick="closeSettings()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="settings-group">
+                        <label>AI 피드백 길이</label>
+                        <select id="settingAiLength" class="settings-select">
+                            <option value="short">간결하게 (약 200자)</option>
+                            <option value="medium" selected>중간 (약 400자)</option>
+                            <option value="long">상세하게 (약 600자)</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-group">
+                        <label>AI 응답 스타일</label>
+                        <select id="settingAiStyle" class="settings-select">
+                            <option value="professional" selected>전문적인 분석가 스타일</option>
+                            <option value="friendly">친절하고 이해하기 쉬운 스타일</option>
+                            <option value="warning">엄중하고 경고 중심의 스타일</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-group">
+                        <div class="toggle-switch">
+                            <label>24시간 내 시뮬레이션 결과 포함</label>
+                            <label class="switch"
+                                style="position: relative; display: inline-block; width: 50px; height: 26px;">
+                                <input type="checkbox" id="settingSim24h" style="opacity: 0; width: 0; height: 0;">
+                                <span
+                                    style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #444; transition: .4s; border-radius: 26px;"></span>
+                                <span class="slider-round"
+                                    style="position: absolute; content: ''; height: 18px; width: 18px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%;"></span>
+                            </label>
+                        </div>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">피싱 클릭 시 24시간 내 발생할 수
+                            있는 가상 시나리오를 생성합니다.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-primary" onclick="saveSettings()" style="width: 100%;">설정 저장</button>
+                </div>
+            </div>
+        </div>
+
+        <footer style="text-align: center; margin-top: 4rem; color: var(--text-muted); padding-bottom: 2rem;">
+            <p>수택초 장요셉</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+    <script>
+        // Inline script for modal toggle specifically for index.html if needed, 
+        // but it will be handled in script.js globally.
+    </script>
+</body>
+
+</html>

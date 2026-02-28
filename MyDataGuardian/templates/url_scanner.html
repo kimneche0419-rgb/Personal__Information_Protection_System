@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL/이메일 검사기 | 내 정보 지킴이</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="settings-trigger" onclick="openSettings()" title="설정">
+        <i class="fas fa-cog"></i>
+    </div>
+
+    <div class="container">
+        <nav style="margin-bottom: 2rem;">
+            <a href="/" class="btn-secondary"><i class="fas fa-home"></i> 대시보드로 돌아가기</a>
+        </nav>
+
+        <header style="margin-bottom: 2rem;">
+            <h1><i class="fas fa-link icon-blue"
+                    style="background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                URL/이메일 검사기</h1>
+            <p class="subtitle">의심스러운 정보를 AI와 실시간 오피니언으로 분석합니다.</p>
+        </header>
+
+        <section id="scanner">
+            <div class="card">
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">
+                    피싱 사이트로 의심되는 URL이나 보이스피싱/스팸이 의심되는 이메일을 입력하세요.
+                </p>
+                <div class="scanner-input-group" style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <input type="text" id="targetInput" placeholder="예: https://suspicious-link.com 또는 spam@bad.com"
+                        style="flex: 1; padding: 1.2rem; background: rgba(0,0,0,0.2); border: 1px solid var(--card-border); color: #fff; border-radius: 8px; font-size: 1.1rem;">
+                    <button class="btn-primary" onclick="submitScan()" style="padding: 0 2rem;">
+                        <i class="fas fa-search"></i> 분석 시작
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Result Modal -->
+        <div id="resultModal" class="modal-overlay">
+            <div class="modal-content" style="max-width: 700px;">
+                <div class="modal-header">
+                    <h3><i class="fas fa-shield-alt"></i> 보안 분석 결과</h3>
+                    <button class="close-modal" onclick="closeResultModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="modalScanResult" class="result-box" style="display: block; border-bottom: none;"></div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-primary" onclick="closeResultModal()" style="width: 100%;">확인</button>
+                </div>
+            </div>
+        </div>
+
+        <footer style="text-align: center; margin-top: 4rem; color: var(--text-muted); padding-bottom: 2rem;">
+            <p>수택초 장요셉</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
